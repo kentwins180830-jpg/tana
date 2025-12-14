@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | 田中 碧羽</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --primary: #1a252f;    /* 知的なダークネイビー */
+            --accent: #3498db;     /* トラックのタータンや空を想起させる青 */
+            --accent-grad: linear-gradient(135deg, #3498db 0%, #00f2fe 100%); /* スピード感のあるグラデ */
+            --bg-light: #f4f7f6;
+            --text-main: #333;
+            --text-sub: #666;
+            --white: #fff;
+            --skew-deg: -3deg;     /* 斜めの角度（疾走感） */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            color: var(--text-main);
+            background-color: var(--white);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .en-font {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- Header --- */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .logo { font-weight: 800; font-size: 1.4rem; color: var(--primary); letter-spacing: 1px; }
+        .logo span { color: var(--accent); }
+
+        nav ul { display: flex; gap: 30px; }
+        nav a { font-size: 0.9rem; font-weight: 500; position: relative; }
+        
+        nav a::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px;
+            background: var(--accent-grad); transition: 0.3s;
+        }
+        nav a:hover::after { width: 100%; }
+
+        /* --- Hero Section --- */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            background: radial-gradient(circle at center, #ffffff 0%, #eef2f3 100%);
+            overflow: hidden;
+            padding: 100px 20px;
+        }
+
+        .hero-bg-line {
+            position: absolute;
+            width: 150%;
+            height: 200px;
+            background: var(--accent-grad);
+            opacity: 0.1;
+            transform: rotate(-15deg) translateY(100px);
+            z-index: 0;
+        }
+
+        .hero-content { z-index: 1; }
+
+        .hero-sub {
+            font-size: 1rem;
+            color: var(--accent);
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        #hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 15px;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        .hero-univ {
+            font-size: 1.1rem;
+            color: var(--text-sub);
+            margin-bottom: 40px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .scroll-down {
+            position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+            animation: bounce 2s infinite; color: var(--accent);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);}
+            40% {transform: translateX(-50%) translateY(-10px);}
+            60% {transform: translateX(-50%) translateY(-5px);}
+        }
+
+        /* --- Common Section --- */
+        section { padding: 100px 5%; position: relative; }
+        
+        .section-title {
+            text-align: center; font-size: 2.5rem; margin-bottom: 80px;
+            color: var(--primary); font-weight: 700;
+        }
+        .section-title span {
+            display: block; font-size: 1rem; color: var(--accent);
+            font-family: 'Montserrat', sans-serif; letter-spacing: 2px; margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        /* --- About (Gakuchika) with Skew Design --- */
+        #about {
+            background-color: var(--primary); 
+            color: var(--white);
+            transform: skewY(var(--skew-deg));
+            margin-top: -50px;
+            padding-top: 150px;
+            padding-bottom: 150px;
+        }
+
+        .about-content {
+            transform: skewY(calc(var(--skew-deg) * -1));
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .about-title { color: var(--white); }
+        .about-title span { color: #3498db; }
+
+        .intro-lead {
+            text-align: center;
+            font-size: 1.1rem;
+            margin-bottom: 60px;
+            line-height: 2;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            border-left: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .timeline-item {
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute; left: -39px; top: 5px;
+            width: 16px; height: 16px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+        }
+
+        .timeline-icon { font-size: 2rem; color: var(--accent); margin-bottom: 15px; }
+        .timeline-header { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
+        .timeline-body { font-size: 1rem; color: #ccc; line-height: 1.9; }
+        .highlight { color: #fff; font-weight: bold; border-bottom: 1px solid var(--accent); }
+
+        /* --- Skills Section --- */
+        #skills {
+            background-color: var(--bg-light);
+            padding-top: 150px;
+            margin-top: -80px;
+            z-index: -1;
+        }
+
+        .skills-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px; max-width: 1000px; margin: 0 auto;
+        }
+
+        .skill-card {
+            background: var(--white); padding: 40px 30px;
+            border-radius: 8px; text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .skill-icon { font-size: 2.5rem; color: var(--primary); margin-bottom: 20px; }
+
+        /* --- Works Section --- */
+        #works { background: var(--white); padding-top: 100px; }
+
+        .works-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px; max-width: 1100px; margin: 0 auto;
+        }
+
+        .work-item { position: relative; }
+        
+        .work-thumb {
+            height: 220px; background: #ddd; border-radius: 8px; overflow: hidden;
+            position: relative;
+        }
+        
+        .work-thumb img {
+            width: 100%; height: 100%; object-fit: cover; transition: 0.5s;
+        }
+
+        .work-item:hover .work-thumb img { transform: scale(1.05); }
+
+        .work-meta { padding: 20px 0; }
+        .work-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 5px; }
+        .work-desc { font-size: 0.9rem; color: var(--text-sub); }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--primary); color: var(--white);
+            text-align: center; padding: 50px 0;
+        }
+        
+        /* Button */
+        .btn {
+            display: inline-block; padding: 15px 40px;
+            background: var(--accent-grad); color: var(--white);
+            border-radius: 50px; font-weight: bold; letter-spacing: 1px;
+            box-shadow: 0 5px 20px rgba(52, 152, 219, 0.4);
+        }
+        .btn:hover {
+            transform: translateY(-3px); box-shadow: 0 10px 25px rgba(52, 152, 219, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            #hero h1 { font-size: 2.8rem; }
+            .hero-univ { font-size: 0.9rem; }
+            #about { transform: none; margin-top: 0; padding: 80px 5%; }
+            .about-content { transform: none; }
+            .timeline { padding-left: 20px; border-left: 2px solid rgba(255,255,255,0.1); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">A.TANAKA <span>Portfolio</span></div>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#works">Works</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="hero-bg-line"></div>
+            <div class="hero-content">
+                <p class="hero-sub">RUN & CREATE</p>
+                <h1>AOBA TANAKA</h1>
+                <p class="hero-univ">Nihon Univ. CST / Applied Information Sciences</p>
+                <a href="#about" class="btn">View My Journey</a>
+            </div>
+            <div class="scroll-down">
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="about-content">
+                <h2 class="section-title about-title"><span>About Me</span>My Stride</h2>
+                
+                <div class="intro-lead">
+                    <p>
+                        はじめまして。<br>
+                        <strong>日本大学 理工学部 応用情報工学科</strong>の<br>
+                        <strong>田中 碧羽</strong>（たなか あおば）です。
+                    </p>
+                    <p style="margin-top: 20px; color: #ccc; font-size: 0.95rem;">
+                        陸上競技の中距離走で培った「分析力」と「持久力」は、<br class="pc-only">
+                        情報工学の学びやWeb制作の現場でも私の最大の武器です。
+                    </p>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-person-falling-burst"></i></div>
+                        <div class="timeline-header">The Hurdle <small>（直面した困難）</small></div>
+                        <div class="timeline-body">
+                            高校時代、私は陸上部の中距離選手でした。
+                            しかし、度重なる怪我と体調管理不足により記録が停滞。
+                            このままではいけないと、受け身の姿勢を改め<span class="highlight">「自律的な選手」</span>へ変わる必要性を痛感しました。
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-stopwatch"></i></div>
+                        <div class="timeline-header">The Routine <small>（3つの習慣の確立）</small></div>
+                        <div class="timeline-body">
+                            状況打破のため、以下の3点を徹底して実行しました。<br><br>
+                            1. <strong>ケアの徹底：</strong>専門書を基に、怪我の部位に合わせたストレッチをルーティン化。<br>
+                            2. <strong>睡眠の質：</strong>回復を最優先に考え、毎日23時就寝を厳守。<br>
+                            3. <strong>食事管理：</strong>栄養士のアドバイスを元に、体づくりに最適な食事メニューへ変更。
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-icon"><i class="fa-solid fa-medal"></i></div>
+                        <div class="timeline-header">The Record <small>（結果と学び）</small></div>
+                        <div class="timeline-body">
+                            その結果、最後の大会で<span class="highlight">自己記録を3秒大幅に短縮</span>し、有終の美を飾ることができました。<br>
+                            この経験から、目標達成には「問題の特定」と「それを乗り越えるための自己管理能力（主体的な実行力）」が不可欠であることを学びました。<br>
+                            この姿勢は、現在の応用情報工学での研究や開発にも通底しています。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2 class="section-title"><span>My Weapons</span>Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fa-brands fa-html5"></i></div>
+                    <h3>Coding</h3>
+                    <p>HTML/CSS/JavaScript。<br>大学で学んだアルゴリズムの知識を活かした論理的な実装。</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h3>Programming</h3>
+                    <p>Python / C / Java。<br>応用情報工学科での授業・演習を通じて習得。</p>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                    <h3>Grit</h3>
+                    <p>粘り強さ。<br>陸上で培った、困難な課題に対しても改善を繰り返す力。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="works">
+            <h2 class="section-title"><span>Creation</span>Works</h2>
+            <div class="works-grid">
+                <a href="#" class="work-item">
+                    <div class="work-thumb">
+                        <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:#888;">Image</div>
+                    </div>
+                    <div class="work-meta">
+                        <h3 class="work-title">Portfolio Site</h3>
+                        <p class="work-desc">Design / Coding</p>
+                    </div>
+                </a>
+                <a href="#" class="work-item">
+                    <div class="work-thumb">
+                        <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:#888;">Image</div>
+                    </div>
+                    <div class="work-meta">
+                        <h3 class="work-title">Web Application</h3>
+                        <p class="work-desc">Python / Django</p>
+                    </div>
+                </a>
+                <a href="#" class="work-item">
+                    <div class="work-thumb">
+                        <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:#888;">Image</div>
+                    </div>
+                    <div class="work-meta">
+                        <h3 class="work-title">Data Analysis</h3>
+                        <p class="work-desc">Python / Pandas</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section style="text-align: center; padding-bottom: 100px;">
+            <h2 class="section-title"><span>Contact</span>Get In Touch</h2>
+            <p style="margin-bottom: 30px;">制作のご依頼、面接のお申し込み等は以下よりお願いいたします。</p>
+            <a href="mailto:email@example.com" class="btn">Send Email</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Aoba Tanaka. Driven by Design.</p>
+    </footer>
+
+</body>
+</html>
